@@ -1,0 +1,11 @@
+cache/
+models/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+input/*.mp4
+output/*.mp4
+output/tracks.csv
+output/inspected-frames/
