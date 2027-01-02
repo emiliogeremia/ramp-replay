@@ -1,0 +1,40 @@
+# Copy this file to config/my-site.yaml and change it. Lines that start with # are off.
+# All distances are metres on the pavement: x to the right, y away from the camera, from one spot you choose as 0, 0.
+name: My field
+zone: America/New_York
+retention_days: 30
+cameras:
+  stand-1:
+    title: Stand 1
+    # A video file, or the address of a camera on your own network, for example rtsp://192.168.1.20/stream1
+    source: samples/sample.mp4
+    # live for a camera, recorded for a file, simulated for made-up video
+    provenance: simulated
+    # A file needs the real time of its first picture. A live camera does not need these two lines.
+    timebase: {kind: clock, start: '2026-12-15T14:00:00'}
+    # Pavement to watch for things left behind. Leave out grass, doors and anything above the ground.
+    watch:
+      - [[-20, 11], [20, 11], [20, 40], [-20, 40]]
+    zones:
+      - name: Stand 1
+        kind: stand
+        polygon: [[-5.6, 22.5], [5.6, 22.5], [5.6, 37], [-5.6, 37]]
+        rules:
+          - {who: vehicle, when: stand_empty}
+      - name: Taxilane
+        kind: taxilane
+        polygon: [[-60, 43], [60, 43], [60, 55], [-60, 55]]
+        rules:
+          - {who: person, when: always}
+      # Where cones and chocks belong. Nothing is flagged as possible FOD in here.
+      - name: Cone box
+        kind: gear
+        polygon: [[-2.2, 17.5], [2.2, 17.5], [2.2, 21], [-2.2, 21]]
+    # Times your own team agreed to, in seconds.
+    targets:
+      - {name: Engine off after stopping, start: stopped, end: engine_off, target: 60}
+      - {name: Someone alongside, start: stopped, end: first_person, target: 300}
+      - {name: Whole turnaround, start: stopped, end: moved_off, target: 2700}
+    # Your own ADS-B receiver (readsb, tar1090 or dump1090), and where pavement point 0, 0 is. bearing is the compass
+    # direction the y axis points to.
+    # adsb: {url: 'http://192.168.1.30/data/aircraft.json', lat: 28.0, lon: -80.0, bearing: 90}

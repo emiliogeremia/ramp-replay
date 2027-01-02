@@ -1,11 +1,37 @@
-cache/
-models/
+# Environments and caches
 .venv/
 __pycache__/
 *.pyc
+*.egg-info/
 .pytest_cache/
+.coverage
 .DS_Store
-input/*.mp4
-output/*.mp4
-output/tracks.csv
-output/inspected-frames/
+.env
+.env.*
+
+# Recordings, databases, weights and anything the program writes
+data/
+data-*/
+samples/
+input/
+output/
+cache/
+models/
+*.mp4
+*.npz
+*.pt
+*.onnx
+*.db
+
+# Local site files can hold camera addresses
+config/my-site.yaml
+
+# Only the README and the scorecard are published as documents
+/*.md
+!/README.md
+!/SCORECARD.md
+/docs/
+/drafts/
+/proof/*
+!/proof/scorecard.png
+.*/

@@ -1,0 +1,771 @@
+{
+ "clips": [
+  "targets-2-4k",
+  "targets-3-4k"
+ ],
+ "hours": 0.0,
+ "detector": {
+  "aircraft": {
+   "recall": {
+    "hits": 0,
+    "n": 0,
+    "share": null,
+    "low": 0.0,
+    "high": 1.0
+   },
+   "precision": {
+    "hits": 0,
+    "n": 0,
+    "share": null,
+    "low": 0.0,
+    "high": 1.0
+   },
+   "by_range": {
+    "near": {
+     "hits": 0,
+     "n": 0,
+     "share": null,
+     "low": 0.0,
+     "high": 1.0
+    },
+    "mid": {
+     "hits": 0,
+     "n": 0,
+     "share": null,
+     "low": 0.0,
+     "high": 1.0
+    },
+    "far": {
+     "hits": 0,
+     "n": 0,
+     "share": null,
+     "low": 0.0,
+     "high": 1.0
+    }
+   },
+   "by_size": {
+    "under 40 px tall": {
+     "hits": 0,
+     "n": 0,
+     "share": null,
+     "low": 0.0,
+     "high": 1.0
+    },
+    "40 to 80 px": {
+     "hits": 0,
+     "n": 0,
+     "share": null,
+     "low": 0.0,
+     "high": 1.0
+    },
+    "80 px and up": {
+     "hits": 0,
+     "n": 0,
+     "share": null,
+     "low": 0.0,
+     "high": 1.0
+    }
+   }
+  },
+  "vehicle": {
+   "recall": {
+    "hits": 0,
+    "n": 0,
+    "share": null,
+    "low": 0.0,
+    "high": 1.0
+   },
+   "precision": {
+    "hits": 0,
+    "n": 0,
+    "share": null,
+    "low": 0.0,
+    "high": 1.0
+   },
+   "by_range": {
+    "near": {
+     "hits": 0,
+     "n": 0,
+     "share": null,
+     "low": 0.0,
+     "high": 1.0
+    },
+    "mid": {
+     "hits": 0,
+     "n": 0,
+     "share": null,
+     "low": 0.0,
+     "high": 1.0
+    },
+    "far": {
+     "hits": 0,
+     "n": 0,
+     "share": null,
+     "low": 0.0,
+     "high": 1.0
+    }
+   },
+   "by_size": {
+    "under 40 px tall": {
+     "hits": 0,
+     "n": 0,
+     "share": null,
+     "low": 0.0,
+     "high": 1.0
+    },
+    "40 to 80 px": {
+     "hits": 0,
+     "n": 0,
+     "share": null,
+     "low": 0.0,
+     "high": 1.0
+    },
+    "80 px and up": {
+     "hits": 0,
+     "n": 0,
+     "share": null,
+     "low": 0.0,
+     "high": 1.0
+    }
+   }
+  },
+  "person": {
+   "recall": {
+    "hits": 0,
+    "n": 0,
+    "share": null,
+    "low": 0.0,
+    "high": 1.0
+   },
+   "precision": {
+    "hits": 0,
+    "n": 0,
+    "share": null,
+    "low": 0.0,
+    "high": 1.0
+   },
+   "by_range": {
+    "near": {
+     "hits": 0,
+     "n": 0,
+     "share": null,
+     "low": 0.0,
+     "high": 1.0
+    },
+    "mid": {
+     "hits": 0,
+     "n": 0,
+     "share": null,
+     "low": 0.0,
+     "high": 1.0
+    },
+    "far": {
+     "hits": 0,
+     "n": 0,
+     "share": null,
+     "low": 0.0,
+     "high": 1.0
+    }
+   },
+   "by_size": {
+    "under 40 px tall": {
+     "hits": 0,
+     "n": 0,
+     "share": null,
+     "low": 0.0,
+     "high": 1.0
+    },
+    "40 to 80 px": {
+     "hits": 0,
+     "n": 0,
+     "share": null,
+     "low": 0.0,
+     "high": 1.0
+    },
+    "80 px and up": {
+     "hits": 0,
+     "n": 0,
+     "share": null,
+     "low": 0.0,
+     "high": 1.0
+    }
+   }
+  }
+ },
+ "events": {
+  "all": {
+   "true": 0,
+   "recall": {
+    "hits": 0,
+    "n": 0,
+    "share": null,
+    "low": 0.0,
+    "high": 1.0
+   },
+   "precision": {
+    "hits": 0,
+    "n": 0,
+    "share": null,
+    "low": 0.0,
+    "high": 1.0
+   },
+   "false": 0,
+   "false_per_hour": null,
+   "by_range": {
+    "near": {
+     "hits": 0,
+     "n": 0,
+     "share": null,
+     "low": 0.0,
+     "high": 1.0
+    },
+    "mid": {
+     "hits": 0,
+     "n": 0,
+     "share": null,
+     "low": 0.0,
+     "high": 1.0
+    },
+    "far": {
+     "hits": 0,
+     "n": 0,
+     "share": null,
+     "low": 0.0,
+     "high": 1.0
+    }
+   }
+  }
+ },
+ "missed": [],
+ "false_alarms": [],
+ "repeats": 0,
+ "by_middle": null,
+ "distance": {
+  "near": {
+   "point": {
+    "n": 21,
+    "median": 0.04,
+    "p90": 0.08,
+    "worst": 0.1
+   },
+   "object": {
+    "n": 0
+   },
+   "clearance": {
+    "n": 0
+   },
+   "clearance_touching_too": {
+    "n": 0
+   },
+   "within_one_sigma": {
+    "hits": 0,
+    "n": 0,
+    "share": null,
+    "low": 0.0,
+    "high": 1.0
+   },
+   "within_two_sigma": {
+    "hits": 0,
+    "n": 0,
+    "share": null,
+    "low": 0.0,
+    "high": 1.0
+   }
+  },
+  "mid": {
+   "point": {
+    "n": 49,
+    "median": 0.07,
+    "p90": 0.15,
+    "worst": 0.18
+   },
+   "object": {
+    "n": 0
+   },
+   "clearance": {
+    "n": 0
+   },
+   "clearance_touching_too": {
+    "n": 0
+   },
+   "within_one_sigma": {
+    "hits": 0,
+    "n": 0,
+    "share": null,
+    "low": 0.0,
+    "high": 1.0
+   },
+   "within_two_sigma": {
+    "hits": 0,
+    "n": 0,
+    "share": null,
+    "low": 0.0,
+    "high": 1.0
+   }
+  },
+  "far": {
+   "point": {
+    "n": 158,
+    "median": 0.15,
+    "p90": 0.52,
+    "worst": 1.05
+   },
+   "object": {
+    "n": 0
+   },
+   "clearance": {
+    "n": 0
+   },
+   "clearance_touching_too": {
+    "n": 0
+   },
+   "within_one_sigma": {
+    "hits": 0,
+    "n": 0,
+    "share": null,
+    "low": 0.0,
+    "high": 1.0
+   },
+   "within_two_sigma": {
+    "hits": 0,
+    "n": 0,
+    "share": null,
+    "low": 0.0,
+    "high": 1.0
+   }
+  }
+ },
+ "calibration": {
+  "targets-2-4k": {
+   "residual_px": 2.29,
+   "residual_m": 0.047,
+   "leave_one_out_m": 0.09,
+   "points": 8
+  },
+  "targets-3-4k": {
+   "residual_px": 2.03,
+   "residual_m": 0.037,
+   "leave_one_out_m": 0.071,
+   "points": 8
+  }
+ },
+ "milestones": {
+  "stopped": {
+   "n": 0,
+   "seen": {
+    "hits": 0,
+    "n": 0,
+    "share": null,
+    "low": 0.0,
+    "high": 1.0
+   }
+  },
+  "engine_off": {
+   "n": 0,
+   "seen": {
+    "hits": 0,
+    "n": 0,
+    "share": null,
+    "low": 0.0,
+    "high": 1.0
+   }
+  },
+  "engine_on": {
+   "n": 0,
+   "seen": {
+    "hits": 0,
+    "n": 0,
+    "share": null,
+    "low": 0.0,
+    "high": 1.0
+   }
+  },
+  "moved_off": {
+   "n": 0,
+   "seen": {
+    "hits": 0,
+    "n": 0,
+    "share": null,
+    "low": 0.0,
+    "high": 1.0
+   }
+  }
+ },
+ "identity": {
+  "tracks": 0,
+  "named_right": 0,
+  "named_wrong": 0,
+  "left_unnamed": 0,
+  "no_adsb_left_unnamed": 0
+ },
+ "privacy": {
+  "under 40 px tall": {
+   "hits": 0,
+   "n": 0,
+   "share": null,
+   "low": 0.0,
+   "high": 1.0
+  },
+  "40 to 80 px": {
+   "hits": 0,
+   "n": 0,
+   "share": null,
+   "low": 0.0,
+   "high": 1.0
+  },
+  "80 px and up": {
+   "hits": 0,
+   "n": 0,
+   "share": null,
+   "low": 0.0,
+   "high": 1.0
+  }
+ },
+ "targets": {
+  "items": {
+   "metal cylinder": {
+    "size_cm": 3.8,
+    "all": {
+     "hits": 8,
+     "n": 14,
+     "share": 0.571,
+     "low": 0.326,
+     "high": 0.786
+    },
+    "within_30m": {
+     "hits": 3,
+     "n": 4,
+     "share": 0.75,
+     "low": 0.301,
+     "high": 0.954
+    }
+   },
+   "golf ball": {
+    "size_cm": 4.3,
+    "all": {
+     "hits": 4,
+     "n": 14,
+     "share": 0.286,
+     "low": 0.117,
+     "high": 0.546
+    },
+    "within_30m": {
+     "hits": 2,
+     "n": 2,
+     "share": 1.0,
+     "low": 0.342,
+     "high": 1.0
+    }
+   },
+   "concrete chunk": {
+    "size_cm": 10.0,
+    "all": {
+     "hits": 14,
+     "n": 14,
+     "share": 1.0,
+     "low": 0.785,
+     "high": 1.0
+    },
+    "within_30m": {
+     "hits": 5,
+     "n": 5,
+     "share": 1.0,
+     "low": 0.566,
+     "high": 1.0
+    }
+   },
+   "light fixture part": {
+    "size_cm": 10.0,
+    "all": {
+     "hits": 11,
+     "n": 14,
+     "share": 0.786,
+     "low": 0.524,
+     "high": 0.924
+    },
+    "within_30m": {
+     "hits": 4,
+     "n": 6,
+     "share": 0.667,
+     "low": 0.3,
+     "high": 0.903
+    }
+   },
+   "crescent wrench": {
+    "size_cm": 20.0,
+    "all": {
+     "hits": 7,
+     "n": 12,
+     "share": 0.583,
+     "low": 0.32,
+     "high": 0.807
+    },
+    "within_30m": {
+     "hits": 3,
+     "n": 4,
+     "share": 0.75,
+     "low": 0.301,
+     "high": 0.954
+    }
+   },
+   "deep socket": {
+    "size_cm": 5.0,
+    "all": {
+     "hits": 12,
+     "n": 12,
+     "share": 1.0,
+     "low": 0.757,
+     "high": 1.0
+    },
+    "within_30m": {
+     "hits": 6,
+     "n": 6,
+     "share": 1.0,
+     "low": 0.61,
+     "high": 1.0
+    }
+   },
+   "tyre rubber": {
+    "size_cm": 10.0,
+    "all": {
+     "hits": 11,
+     "n": 12,
+     "share": 0.917,
+     "low": 0.646,
+     "high": 0.985
+    },
+    "within_30m": {
+     "hits": 3,
+     "n": 3,
+     "share": 1.0,
+     "low": 0.438,
+     "high": 1.0
+    }
+   },
+   "metal strip": {
+    "size_cm": 20.0,
+    "all": {
+     "hits": 9,
+     "n": 12,
+     "share": 0.75,
+     "low": 0.468,
+     "high": 0.911
+    },
+    "within_30m": {
+     "hits": 3,
+     "n": 4,
+     "share": 0.75,
+     "low": 0.301,
+     "high": 0.954
+    }
+   },
+   "fuel cap": {
+    "size_cm": 10.0,
+    "all": {
+     "hits": 10,
+     "n": 12,
+     "share": 0.833,
+     "low": 0.552,
+     "high": 0.953
+    },
+    "within_30m": {
+     "hits": 3,
+     "n": 5,
+     "share": 0.6,
+     "low": 0.231,
+     "high": 0.882
+    }
+   },
+   "lug nut": {
+    "size_cm": 4.0,
+    "all": {
+     "hits": 8,
+     "n": 12,
+     "share": 0.667,
+     "low": 0.391,
+     "high": 0.862
+    },
+    "within_30m": {
+     "hits": 4,
+     "n": 6,
+     "share": 0.667,
+     "low": 0.3,
+     "high": 0.903
+    }
+   },
+   "hydraulic line": {
+    "size_cm": 20.0,
+    "all": {
+     "hits": 10,
+     "n": 12,
+     "share": 0.833,
+     "low": 0.552,
+     "high": 0.953
+    },
+    "within_30m": {
+     "hits": 1,
+     "n": 3,
+     "share": 0.333,
+     "low": 0.061,
+     "high": 0.792
+    }
+   },
+   "PVC pipe": {
+    "size_cm": 20.0,
+    "all": {
+     "hits": 11,
+     "n": 12,
+     "share": 0.917,
+     "low": 0.646,
+     "high": 0.985
+    },
+    "within_30m": {
+     "hits": 7,
+     "n": 7,
+     "share": 1.0,
+     "low": 0.646,
+     "high": 1.0
+    }
+   },
+   "shop rag": {
+    "size_cm": 38.0,
+    "all": {
+     "hits": 11,
+     "n": 12,
+     "share": 0.917,
+     "low": 0.646,
+     "high": 0.985
+    },
+    "within_30m": {
+     "hits": 4,
+     "n": 5,
+     "share": 0.8,
+     "low": 0.376,
+     "high": 0.964
+    }
+   },
+   "tow bar": {
+    "size_cm": 110.0,
+    "all": {
+     "hits": 11,
+     "n": 12,
+     "share": 0.917,
+     "low": 0.646,
+     "high": 0.985
+    },
+    "within_30m": {
+     "hits": 5,
+     "n": 6,
+     "share": 0.833,
+     "low": 0.436,
+     "high": 0.97
+    }
+   },
+   "clipboard": {
+    "size_cm": 32.0,
+    "all": {
+     "hits": 12,
+     "n": 12,
+     "share": 1.0,
+     "low": 0.757,
+     "high": 1.0
+    },
+    "within_30m": {
+     "hits": 6,
+     "n": 6,
+     "share": 1.0,
+     "low": 0.61,
+     "high": 1.0
+    }
+   },
+   "foam block": {
+    "size_cm": 30.0,
+    "all": {
+     "hits": 10,
+     "n": 12,
+     "share": 0.833,
+     "low": 0.552,
+     "high": 0.953
+    },
+    "within_30m": {
+     "hits": 5,
+     "n": 7,
+     "share": 0.714,
+     "low": 0.359,
+     "high": 0.918
+    }
+   }
+  },
+  "by_pixels": {
+   "0 to 2 px": {
+    "hits": 0,
+    "n": 0,
+    "share": null,
+    "low": 0.0,
+    "high": 1.0
+   },
+   "2 to 4 px": {
+    "hits": 14,
+    "n": 32,
+    "share": 0.438,
+    "low": 0.282,
+    "high": 0.607
+   },
+   "4 to 6 px": {
+    "hits": 17,
+    "n": 19,
+    "share": 0.895,
+    "low": 0.686,
+    "high": 0.971
+   },
+   "6 to 9 px": {
+    "hits": 30,
+    "n": 30,
+    "share": 1.0,
+    "low": 0.886,
+    "high": 1.0
+   },
+   "9 to 15 px": {
+    "hits": 27,
+    "n": 37,
+    "share": 0.73,
+    "low": 0.57,
+    "high": 0.846
+   },
+   "15 to 200 px": {
+    "hits": 71,
+    "n": 82,
+    "share": 0.866,
+    "low": 0.776,
+    "high": 0.923
+   }
+  },
+  "faa_share": {
+   "hits": 115,
+   "n": 152,
+   "share": 0.757,
+   "low": 0.683,
+   "high": 0.818
+  },
+  "faa_share_within_30m": {
+   "hits": 44,
+   "n": 55,
+   "share": 0.8,
+   "low": 0.676,
+   "high": 0.884
+  },
+  "location_error_m": {
+   "n": 159,
+   "median": 0.13,
+   "p90": 0.29,
+   "worst": 0.62
+  },
+  "map_check": {
+   "said_yes_found": 158,
+   "said_yes_missed": 37,
+   "said_no_found": 1,
+   "said_no_missed": 3
+  },
+  "false": 0
+ }
+}

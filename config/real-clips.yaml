@@ -1,0 +1,70 @@
+# V1's two public sample clips, run through this version as an honest check on real pictures.
+# Both are time-lapses with an unknown speed-up and no calibration. So times are seconds of video, there are
+# no distances, and the numbers under `rules` and `fod` are shorter than they would be on a live camera.
+# The clips are not in this repository. They belong in ../ramp-replay/input.
+# Zones were drawn by hand in V1. They are not either airport's real markings. Points are pixels.
+name: Real sample clips (time-lapse)
+zone: UTC
+detector: {model: yolo11m.pt, size: 1280, per_second: 30}
+cameras:
+  camera-a:
+    title: Camera A, open stand
+    source: ../ramp-replay/input/camera-a-open-stand.mp4
+    provenance: recorded
+    perspective: [[700, 42], [900, 98]]
+    ignore:
+      - [[690, 1000], [1290, 1000], [1290, 1080], [690, 1080]]
+    watch:
+      - [[180, 800], [1500, 760], [1880, 1000], [1300, 1000], [200, 1000]]
+    idle_s: 0.7
+    tracker: &tracker {confirm_hits: 5, lost_moving_s: 0.25, lost_still_s: 1.0}
+    rules: &rules
+      proximity: {hold: 0.1, release: 0.5}
+      person_moving_aircraft: {hold: 0.1, release: 0.5}
+      zone: {hold: 0.1, release: 0.6}
+      left_behind: {still: 6.0}
+    fod: &fod {every_s: 0.1, learn_s: 2.0, still_s: 1.0, clear_s: 0.3, owner_s: 1.0}
+    zones:
+      - name: Aircraft stand
+        kind: stand
+        polygon: [[455, 772], [1430, 745], [1600, 925], [1340, 985], [560, 985]]
+        rules:
+          - {who: vehicle, when: stand_empty, message: "{who} crossing the empty stand"}
+          - {who: person, when: stand_empty, message: "{who} on the empty stand"}
+      - name: Taxilane
+        kind: restricted
+        polygon: [[0, 690], [1330, 668], [1400, 728], [0, 770]]
+        rules:
+          - {who: person, when: always, message: "{who} on foot in the taxilane"}
+      - name: Equipment staging
+        kind: gear
+        polygon: [[690, 1002], [1290, 1002], [1290, 1076], [690, 1076]]
+  camera-b:
+    title: Camera B, gate
+    source: ../ramp-replay/input/camera-b-gate.mp4
+    provenance: recorded
+    perspective: [[700, 42], [900, 105]]
+    ignore:
+      - [[420, 950], [880, 950], [880, 1080], [420, 1080]]
+      - [[1180, 1005], [1560, 1005], [1560, 1080], [1180, 1080]]
+      - [[1890, 790], [1920, 790], [1920, 1000], [1890, 1000]]
+    watch:
+      - [[1440, 700], [1880, 690], [1880, 840], [1640, 840], [1440, 800]]
+      - [[60, 746], [540, 746], [540, 900], [60, 900]]
+    idle_s: 0.7
+    tracker: *tracker
+    rules: *rules
+    fod: *fod
+    zones:
+      - name: Aircraft stand
+        kind: stand
+        polygon: [[150, 775], [820, 735], [1600, 722], [1500, 822], [560, 880], [150, 895]]
+      - name: Taxilane
+        kind: restricted
+        polygon: [[930, 655], [1918, 655], [1918, 716], [930, 728]]
+        rules:
+          - {who: person, when: always, message: "{who} on foot in the taxilane"}
+          - {who: vehicle, when: always, message: "{who} in the taxilane"}
+      - name: Equipment staging
+        kind: gear
+        polygon: [[885, 878], [1650, 838], [1735, 1076], [885, 1076]]

@@ -1,0 +1,66 @@
+{
+ "clip": "camera-b",
+ "judged_by": "provisional, by eye. Not independently checked",
+ "flags": [
+  {
+   "kind": "zone",
+   "start": 0.13,
+   "verdict": "real",
+   "why": "one of four people walking in the drawn taxilane"
+  },
+  {
+   "kind": "zone",
+   "start": 0.13,
+   "verdict": "real",
+   "why": "one of four people walking in the drawn taxilane"
+  },
+  {
+   "kind": "zone",
+   "start": 0.17,
+   "verdict": "real",
+   "why": "one of four people walking in the drawn taxilane"
+  },
+  {
+   "kind": "zone",
+   "start": 0.23,
+   "verdict": "real",
+   "why": "one of four people walking in the drawn taxilane"
+  },
+  {
+   "kind": "person_moving_aircraft",
+   "start": 3.93,
+   "verdict": "real",
+   "why": "ground crew near the wing while the aircraft rolls in"
+  },
+  {
+   "kind": "proximity",
+   "start": 6.07,
+   "verdict": "real",
+   "why": "stair truck drives under the wing"
+  },
+  {
+   "kind": "proximity",
+   "start": 6.53,
+   "verdict": "real",
+   "why": "pickup drives up to the aircraft"
+  },
+  {
+   "kind": "proximity",
+   "start": 6.97,
+   "verdict": "real",
+   "why": "stair truck moving at the fuselage"
+  },
+  {
+   "kind": "fod",
+   "start": 7.7,
+   "verdict": "false",
+   "why": "the edge of a moving shadow"
+  },
+  {
+   "kind": "zone",
+   "start": 10.17,
+   "verdict": "false",
+   "why": "nobody is there. A stale or invented box"
+  }
+ ]
+}

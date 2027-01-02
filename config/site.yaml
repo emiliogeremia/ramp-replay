@@ -1,0 +1,152 @@
+# The sample site. It is a simulation and no real airport.
+# Distances are metres on the pavement, x to the right and y away from the camera. Times are seconds.
+name: Sample Field (simulated)
+zone: America/New_York
+retention_days: 30
+detector:
+  model: yolo11m.pt
+  size: 1280
+  per_second: 5
+cameras:
+  sample-ramp:
+    title: Training ramp
+    source: samples/sample.mp4
+    provenance: simulated
+    timebase:
+      kind: clock
+      start: '2026-12-15T14:00:00'
+    calibration: config/calibration/sample-ramp.json
+    watch:
+    - - - -24
+        - 11
+      - - 24
+        - 11
+      - - 24
+        - 42
+      - - -24
+        - 42
+    zones:
+    - name: Stand A1
+      kind: stand
+      polygon:
+      - - -20.6
+        - 22.5
+      - - -9.4
+        - 22.5
+      - - -9.4
+        - 37
+      - - -20.6
+        - 37
+      rules:
+      - who: vehicle
+        when: stand_empty
+        message: '{who} crossing empty stand A1'
+    - name: Stand A2
+      kind: stand
+      polygon:
+      - - -5.6
+        - 22.5
+      - - 5.6
+        - 22.5
+      - - 5.6
+        - 37
+      - - -5.6
+        - 37
+      rules:
+      - who: vehicle
+        when: stand_empty
+        message: '{who} crossing empty stand A2'
+    - name: Stand A3
+      kind: stand
+      polygon:
+      - - 9.4
+        - 22.5
+      - - 20.6
+        - 22.5
+      - - 20.6
+        - 37
+      - - 9.4
+        - 37
+      rules:
+      - who: vehicle
+        when: stand_empty
+        message: '{who} crossing empty stand A3'
+    - name: Taxilane
+      kind: taxilane
+      polygon:
+      - - -60.0
+        - 43.0
+      - - 60.0
+        - 43.0
+      - - 60.0
+        - 55.0
+      - - -60.0
+        - 55.0
+      rules:
+      - who: person
+        when: always
+        message: '{who} on foot in the taxilane'
+    - name: Service road
+      kind: road
+      polygon:
+      - - -40.0
+        - 9.0
+      - - 40.0
+        - 9.0
+      - - 40.0
+        - 15.0
+      - - -40.0
+        - 15.0
+    - name: Gear spot A1
+      kind: gear
+      polygon:
+      - - -17.2
+        - 17.5
+      - - -12.8
+        - 17.5
+      - - -12.8
+        - 21.0
+      - - -17.2
+        - 21.0
+    - name: Gear spot A2
+      kind: gear
+      polygon:
+      - - -2.2
+        - 17.5
+      - - 2.2
+        - 17.5
+      - - 2.2
+        - 21.0
+      - - -2.2
+        - 21.0
+    - name: Gear spot A3
+      kind: gear
+      polygon:
+      - - 12.8
+        - 17.5
+      - - 17.2
+        - 17.5
+      - - 17.2
+        - 21.0
+      - - 12.8
+        - 21.0
+    idle_s: 45
+    targets:
+    - name: Engine off after stopping
+      start: stopped
+      end: engine_off
+      target: 60
+    - name: Someone alongside
+      start: stopped
+      end: first_person
+      target: 120
+    - name: Whole turnaround
+      start: stopped
+      end: moved_off
+      target: 330
+    adsb:
+      recording: samples/sample.adsb.jsonl
+      lat: 28.0
+      lon: -79.0
+      bearing: 0
+    weather: config/sample-weather.txt

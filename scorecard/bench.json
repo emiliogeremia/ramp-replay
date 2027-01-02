@@ -1,0 +1,111 @@
+{
+ "machine": {
+  "chip": "Apple M2",
+  "device": "Apple GPU",
+  "system": "Darwin 25.3.0",
+  "python": "3.12.11"
+ },
+ "detector": [
+  {
+   "model": "yolo11n.pt",
+   "size": 960,
+   "device": "mps",
+   "ms": 16.6,
+   "looks_per_second": 60.2,
+   "cameras_at_5": 12.04
+  },
+  {
+   "model": "yolo11n.pt",
+   "size": 1280,
+   "device": "mps",
+   "ms": 20.9,
+   "looks_per_second": 47.9,
+   "cameras_at_5": 9.57
+  },
+  {
+   "model": "yolo11s.pt",
+   "size": 960,
+   "device": "mps",
+   "ms": 26.6,
+   "looks_per_second": 37.6,
+   "cameras_at_5": 7.52
+  },
+  {
+   "model": "yolo11s.pt",
+   "size": 1280,
+   "device": "mps",
+   "ms": 43.9,
+   "looks_per_second": 22.8,
+   "cameras_at_5": 4.56
+  },
+  {
+   "model": "yolo11m.pt",
+   "size": 960,
+   "device": "mps",
+   "ms": 65.1,
+   "looks_per_second": 15.4,
+   "cameras_at_5": 3.07
+  },
+  {
+   "model": "yolo11m.pt",
+   "size": 1280,
+   "device": "mps",
+   "ms": 110.0,
+   "looks_per_second": 9.1,
+   "cameras_at_5": 1.82
+  },
+  {
+   "model": "yolo11n.pt",
+   "size": 960,
+   "device": "cpu",
+   "ms": 48.7,
+   "looks_per_second": 20.5,
+   "cameras_at_5": 4.11
+  },
+  {
+   "model": "yolo11n.pt",
+   "size": 1280,
+   "device": "cpu",
+   "ms": 86.6,
+   "looks_per_second": 11.6,
+   "cameras_at_5": 2.31
+  },
+  {
+   "model": "yolo11s.pt",
+   "size": 960,
+   "device": "cpu",
+   "ms": 96.6,
+   "looks_per_second": 10.4,
+   "cameras_at_5": 2.07
+  },
+  {
+   "model": "yolo11s.pt",
+   "size": 1280,
+   "device": "cpu",
+   "ms": 168.0,
+   "looks_per_second": 6.0,
+   "cameras_at_5": 1.19
+  },
+  {
+   "model": "yolo11m.pt",
+   "size": 960,
+   "device": "cpu",
+   "ms": 213.8,
+   "looks_per_second": 4.7,
+   "cameras_at_5": 0.94
+  },
+  {
+   "model": "yolo11m.pt",
+   "size": 1280,
+   "device": "cpu",
+   "ms": 377.1,
+   "looks_per_second": 2.7,
+   "cameras_at_5": 0.53
+  }
+ ],
+ "rest": {
+  "ms_per_frame": 15.6,
+  "clip_s": 90.0,
+  "wall_s": 16.7
+ }
+}

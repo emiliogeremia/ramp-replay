@@ -1,0 +1,1596 @@
+{
+ "clips": [
+  "third-1",
+  "third-2",
+  "third-3",
+  "third-4",
+  "third-5",
+  "third-6",
+  "targets-6",
+  "targets-7"
+ ],
+ "hours": 2.0,
+ "detector": {
+  "aircraft": {
+   "recall": {
+    "hits": 18094,
+    "n": 18922,
+    "share": 0.956,
+    "low": 0.953,
+    "high": 0.959
+   },
+   "precision": {
+    "hits": 18094,
+    "n": 18223,
+    "share": 0.993,
+    "low": 0.992,
+    "high": 0.994
+   },
+   "by_range": {
+    "near": {
+     "hits": 0,
+     "n": 0,
+     "share": null,
+     "low": 0.0,
+     "high": 1.0
+    },
+    "mid": {
+     "hits": 14585,
+     "n": 15035,
+     "share": 0.97,
+     "low": 0.967,
+     "high": 0.973
+    },
+    "far": {
+     "hits": 3509,
+     "n": 3887,
+     "share": 0.903,
+     "low": 0.893,
+     "high": 0.912
+    }
+   },
+   "by_size": {
+    "under 40 px tall": {
+     "hits": 0,
+     "n": 0,
+     "share": null,
+     "low": 0.0,
+     "high": 1.0
+    },
+    "40 to 80 px": {
+     "hits": 71,
+     "n": 86,
+     "share": 0.826,
+     "low": 0.732,
+     "high": 0.891
+    },
+    "80 px and up": {
+     "hits": 18023,
+     "n": 18836,
+     "share": 0.957,
+     "low": 0.954,
+     "high": 0.96
+    }
+   }
+  },
+  "vehicle": {
+   "recall": {
+    "hits": 47,
+    "n": 2541,
+    "share": 0.018,
+    "low": 0.014,
+    "high": 0.025
+   },
+   "precision": {
+    "hits": 48,
+    "n": 50,
+    "share": 0.96,
+    "low": 0.865,
+    "high": 0.989
+   },
+   "by_range": {
+    "near": {
+     "hits": 0,
+     "n": 139,
+     "share": 0.0,
+     "low": 0.0,
+     "high": 0.027
+    },
+    "mid": {
+     "hits": 1,
+     "n": 2114,
+     "share": 0.0,
+     "low": 0.0,
+     "high": 0.003
+    },
+    "far": {
+     "hits": 46,
+     "n": 288,
+     "share": 0.16,
+     "low": 0.122,
+     "high": 0.206
+    }
+   },
+   "by_size": {
+    "under 40 px tall": {
+     "hits": 0,
+     "n": 0,
+     "share": null,
+     "low": 0.0,
+     "high": 1.0
+    },
+    "40 to 80 px": {
+     "hits": 25,
+     "n": 176,
+     "share": 0.142,
+     "low": 0.098,
+     "high": 0.201
+    },
+    "80 px and up": {
+     "hits": 22,
+     "n": 2365,
+     "share": 0.009,
+     "low": 0.006,
+     "high": 0.014
+    }
+   }
+  },
+  "person": {
+   "recall": {
+    "hits": 890,
+    "n": 2974,
+    "share": 0.299,
+    "low": 0.283,
+    "high": 0.316
+   },
+   "precision": {
+    "hits": 965,
+    "n": 966,
+    "share": 0.999,
+    "low": 0.994,
+    "high": 1.0
+   },
+   "by_range": {
+    "near": {
+     "hits": 395,
+     "n": 1099,
+     "share": 0.359,
+     "low": 0.332,
+     "high": 0.388
+    },
+    "mid": {
+     "hits": 408,
+     "n": 1727,
+     "share": 0.236,
+     "low": 0.217,
+     "high": 0.257
+    },
+    "far": {
+     "hits": 87,
+     "n": 148,
+     "share": 0.588,
+     "low": 0.507,
+     "high": 0.664
+    }
+   },
+   "by_size": {
+    "under 40 px tall": {
+     "hits": 0,
+     "n": 0,
+     "share": null,
+     "low": 0.0,
+     "high": 1.0
+    },
+    "40 to 80 px": {
+     "hits": 109,
+     "n": 512,
+     "share": 0.213,
+     "low": 0.18,
+     "high": 0.25
+    },
+    "80 px and up": {
+     "hits": 781,
+     "n": 2462,
+     "share": 0.317,
+     "low": 0.299,
+     "high": 0.336
+    }
+   }
+  }
+ },
+ "events": {
+  "all": {
+   "true": 79,
+   "recall": {
+    "hits": 59,
+    "n": 79,
+    "share": 0.747,
+    "low": 0.641,
+    "high": 0.83
+   },
+   "precision": {
+    "hits": 59,
+    "n": 76,
+    "share": 0.776,
+    "low": 0.671,
+    "high": 0.855
+   },
+   "false": 17,
+   "false_per_hour": {
+    "rate": 8.5,
+    "low": 4.95,
+    "high": 13.61,
+    "count": 17,
+    "exposure": 2.0
+   },
+   "by_range": {
+    "near": {
+     "hits": 7,
+     "n": 8,
+     "share": 0.875,
+     "low": 0.529,
+     "high": 0.978
+    },
+    "mid": {
+     "hits": 42,
+     "n": 54,
+     "share": 0.778,
+     "low": 0.651,
+     "high": 0.868
+    },
+    "far": {
+     "hits": 10,
+     "n": 17,
+     "share": 0.588,
+     "low": 0.36,
+     "high": 0.784
+    }
+   }
+  },
+  "fod": {
+   "true": 18,
+   "recall": {
+    "hits": 15,
+    "n": 18,
+    "share": 0.833,
+    "low": 0.608,
+    "high": 0.942
+   },
+   "precision": {
+    "hits": 15,
+    "n": 22,
+    "share": 0.682,
+    "low": 0.473,
+    "high": 0.836
+   },
+   "false": 7,
+   "false_per_hour": {
+    "rate": 3.5,
+    "low": 1.41,
+    "high": 7.21,
+    "count": 7,
+    "exposure": 2.0
+   },
+   "by_range": {
+    "near": {
+     "hits": 7,
+     "n": 8,
+     "share": 0.875,
+     "low": 0.529,
+     "high": 0.978
+    },
+    "mid": {
+     "hits": 8,
+     "n": 10,
+     "share": 0.8,
+     "low": 0.49,
+     "high": 0.943
+    },
+    "far": {
+     "hits": 0,
+     "n": 0,
+     "share": null,
+     "low": 0.0,
+     "high": 1.0
+    }
+   }
+  },
+  "person_moving_aircraft": {
+   "true": 1,
+   "recall": {
+    "hits": 1,
+    "n": 1,
+    "share": 1.0,
+    "low": 0.207,
+    "high": 1.0
+   },
+   "precision": {
+    "hits": 1,
+    "n": 2,
+    "share": 0.5,
+    "low": 0.095,
+    "high": 0.905
+   },
+   "false": 1,
+   "false_per_hour": {
+    "rate": 0.5,
+    "low": 0.01,
+    "high": 2.79,
+    "count": 1,
+    "exposure": 2.0
+   },
+   "by_range": {
+    "near": {
+     "hits": 0,
+     "n": 0,
+     "share": null,
+     "low": 0.0,
+     "high": 1.0
+    },
+    "mid": {
+     "hits": 0,
+     "n": 0,
+     "share": null,
+     "low": 0.0,
+     "high": 1.0
+    },
+    "far": {
+     "hits": 1,
+     "n": 1,
+     "share": 1.0,
+     "low": 0.207,
+     "high": 1.0
+    }
+   }
+  },
+  "prop": {
+   "true": 20,
+   "recall": {
+    "hits": 16,
+    "n": 20,
+    "share": 0.8,
+    "low": 0.584,
+    "high": 0.919
+   },
+   "precision": {
+    "hits": 16,
+    "n": 18,
+    "share": 0.889,
+    "low": 0.672,
+    "high": 0.969
+   },
+   "false": 2,
+   "false_per_hour": {
+    "rate": 1.0,
+    "low": 0.12,
+    "high": 3.61,
+    "count": 2,
+    "exposure": 2.0
+   },
+   "by_range": {
+    "near": {
+     "hits": 0,
+     "n": 0,
+     "share": null,
+     "low": 0.0,
+     "high": 1.0
+    },
+    "mid": {
+     "hits": 14,
+     "n": 18,
+     "share": 0.778,
+     "low": 0.548,
+     "high": 0.91
+    },
+    "far": {
+     "hits": 2,
+     "n": 2,
+     "share": 1.0,
+     "low": 0.342,
+     "high": 1.0
+    }
+   }
+  },
+  "proximity": {
+   "true": 29,
+   "recall": {
+    "hits": 19,
+    "n": 29,
+    "share": 0.655,
+    "low": 0.473,
+    "high": 0.801
+   },
+   "precision": {
+    "hits": 19,
+    "n": 22,
+    "share": 0.864,
+    "low": 0.667,
+    "high": 0.953
+   },
+   "false": 3,
+   "false_per_hour": {
+    "rate": 1.5,
+    "low": 0.31,
+    "high": 4.38,
+    "count": 3,
+    "exposure": 2.0
+   },
+   "by_range": {
+    "near": {
+     "hits": 0,
+     "n": 0,
+     "share": null,
+     "low": 0.0,
+     "high": 1.0
+    },
+    "mid": {
+     "hits": 18,
+     "n": 24,
+     "share": 0.75,
+     "low": 0.551,
+     "high": 0.88
+    },
+    "far": {
+     "hits": 1,
+     "n": 5,
+     "share": 0.2,
+     "low": 0.036,
+     "high": 0.624
+    }
+   }
+  },
+  "speed": {
+   "true": 3,
+   "recall": {
+    "hits": 0,
+    "n": 3,
+    "share": 0.0,
+    "low": 0.0,
+    "high": 0.562
+   },
+   "precision": {
+    "hits": 0,
+    "n": 2,
+    "share": 0.0,
+    "low": 0.0,
+    "high": 0.658
+   },
+   "false": 2,
+   "false_per_hour": {
+    "rate": 1.0,
+    "low": 0.12,
+    "high": 3.61,
+    "count": 2,
+    "exposure": 2.0
+   },
+   "by_range": {
+    "near": {
+     "hits": 0,
+     "n": 0,
+     "share": null,
+     "low": 0.0,
+     "high": 1.0
+    },
+    "mid": {
+     "hits": 0,
+     "n": 0,
+     "share": null,
+     "low": 0.0,
+     "high": 1.0
+    },
+    "far": {
+     "hits": 0,
+     "n": 3,
+     "share": 0.0,
+     "low": 0.0,
+     "high": 0.562
+    }
+   }
+  },
+  "zone": {
+   "true": 8,
+   "recall": {
+    "hits": 8,
+    "n": 8,
+    "share": 1.0,
+    "low": 0.676,
+    "high": 1.0
+   },
+   "precision": {
+    "hits": 8,
+    "n": 10,
+    "share": 0.8,
+    "low": 0.49,
+    "high": 0.943
+   },
+   "false": 2,
+   "false_per_hour": {
+    "rate": 1.0,
+    "low": 0.12,
+    "high": 3.61,
+    "count": 2,
+    "exposure": 2.0
+   },
+   "by_range": {
+    "near": {
+     "hits": 0,
+     "n": 0,
+     "share": null,
+     "low": 0.0,
+     "high": 1.0
+    },
+    "mid": {
+     "hits": 2,
+     "n": 2,
+     "share": 1.0,
+     "low": 0.342,
+     "high": 1.0
+    },
+    "far": {
+     "hits": 6,
+     "n": 6,
+     "share": 1.0,
+     "low": 0.61,
+     "high": 1.0
+    }
+   }
+  }
+ },
+ "missed": [
+  {
+   "kind": "proximity",
+   "who": [
+    "vehicle 6",
+    "SIM0102"
+   ],
+   "t0": 560.4,
+   "t1": 561.6,
+   "range": 56.2,
+   "best": 0.019463649793456328,
+   "hit": false,
+   "why": "seen, but not flagged",
+   "clip": "third-1"
+  },
+  {
+   "kind": "speed",
+   "who": [
+    "vehicle 7"
+   ],
+   "t0": 975.4,
+   "t1": 988.2,
+   "range": 80.7,
+   "best": 9.500000000002204,
+   "hit": false,
+   "why": "never seen",
+   "clip": "third-1"
+  },
+  {
+   "kind": "prop",
+   "who": [
+    "person 4",
+    "SIM0202"
+   ],
+   "t0": 252.0,
+   "t1": 253.2,
+   "range": 33.0,
+   "best": 2.3022474863847013,
+   "hit": false,
+   "why": "seen, but not flagged",
+   "clip": "third-2"
+  },
+  {
+   "kind": "proximity",
+   "who": [
+    "fuel 3",
+    "SIM0201"
+   ],
+   "t0": 455.6,
+   "t1": 458.2,
+   "range": 34.3,
+   "best": 0.035084679667556136,
+   "hit": false,
+   "why": "never seen",
+   "clip": "third-2"
+  },
+  {
+   "kind": "fod",
+   "who": [
+    "shop rag"
+   ],
+   "t0": 619.0,
+   "t1": 1200.0,
+   "range": 18.9,
+   "best": null,
+   "hit": false,
+   "why": "seen, but not flagged",
+   "clip": "third-2"
+  },
+  {
+   "kind": "prop",
+   "who": [
+    "person 17",
+    "SIM0205"
+   ],
+   "t0": 1074.2,
+   "t1": 1076.2,
+   "range": 32.1,
+   "best": 2.3044834337014217,
+   "hit": false,
+   "why": "seen, but not flagged",
+   "clip": "third-2"
+  },
+  {
+   "kind": "proximity",
+   "who": [
+    "fuel 8",
+    "SIM0205"
+   ],
+   "t0": 1173.8,
+   "t1": 1176.4,
+   "range": 33.3,
+   "best": 0.004711975230737985,
+   "hit": false,
+   "why": "never seen",
+   "clip": "third-2"
+  },
+  {
+   "kind": "fod",
+   "who": [
+    "tow bar"
+   ],
+   "t0": 619.0,
+   "t1": 1200.0,
+   "range": 30.7,
+   "best": null,
+   "hit": false,
+   "why": "seen, but not flagged",
+   "clip": "third-3"
+  },
+  {
+   "kind": "speed",
+   "who": [
+    "vehicle 6"
+   ],
+   "t0": 699.6,
+   "t1": 712.2,
+   "range": 75.3,
+   "best": 9.500000000002144,
+   "hit": false,
+   "why": "never seen",
+   "clip": "third-3"
+  },
+  {
+   "kind": "proximity",
+   "who": [
+    "vehicle 2",
+    "SIM0401"
+   ],
+   "t0": 21.8,
+   "t1": 23.0,
+   "range": 50.0,
+   "best": 0.04264645917172821,
+   "hit": false,
+   "why": "seen, but not flagged",
+   "clip": "third-4"
+  },
+  {
+   "kind": "proximity",
+   "who": [
+    "fuel 1",
+    "SIM0403"
+   ],
+   "t0": 144.2,
+   "t1": 145.4,
+   "range": 34.1,
+   "best": 0.05903416262899746,
+   "hit": false,
+   "why": "never seen",
+   "clip": "third-4"
+  },
+  {
+   "kind": "proximity",
+   "who": [
+    "fuel 1",
+    "SIM0403"
+   ],
+   "t0": 253.8,
+   "t1": 256.4,
+   "range": 34.1,
+   "best": 0.05080458023482331,
+   "hit": false,
+   "why": "never seen",
+   "clip": "third-4"
+  },
+  {
+   "kind": "fod",
+   "who": [
+    "crescent wrench"
+   ],
+   "t0": 319.0,
+   "t1": 1200.0,
+   "range": 29.2,
+   "best": null,
+   "hit": false,
+   "why": "seen, but not flagged",
+   "clip": "third-4"
+  },
+  {
+   "kind": "proximity",
+   "who": [
+    "fuel 3",
+    "SIM0403"
+   ],
+   "t0": 394.8,
+   "t1": 397.4,
+   "range": 32.3,
+   "best": 0.03656891607542087,
+   "hit": false,
+   "why": "never seen",
+   "clip": "third-4"
+  },
+  {
+   "kind": "prop",
+   "who": [
+    "person 14",
+    "SIM0404"
+   ],
+   "t0": 459.4,
+   "t1": 461.2,
+   "range": 35.8,
+   "best": 2.3018035907781864,
+   "hit": false,
+   "why": "seen, but not flagged",
+   "clip": "third-4"
+  },
+  {
+   "kind": "proximity",
+   "who": [
+    "vehicle 13",
+    "SIM0406"
+   ],
+   "t0": 1099.8,
+   "t1": 1102.2,
+   "range": 52.1,
+   "best": 0.021565699148398672,
+   "hit": false,
+   "why": "never seen",
+   "clip": "third-4"
+  },
+  {
+   "kind": "proximity",
+   "who": [
+    "fuel 4",
+    "SIM0501"
+   ],
+   "t0": 470.6,
+   "t1": 472.2,
+   "range": 37.2,
+   "best": 0.04846099267607732,
+   "hit": false,
+   "why": "seen, but not flagged",
+   "clip": "third-5"
+  },
+  {
+   "kind": "speed",
+   "who": [
+    "vehicle 7"
+   ],
+   "t0": 1030.8,
+   "t1": 1043.6,
+   "range": 82.0,
+   "best": 9.49999999999137,
+   "hit": false,
+   "why": "never seen",
+   "clip": "third-5"
+  },
+  {
+   "kind": "proximity",
+   "who": [
+    "vehicle 1",
+    "SIM0601"
+   ],
+   "t0": 12.8,
+   "t1": 15.4,
+   "range": 54.7,
+   "best": 0.10140599230781025,
+   "hit": false,
+   "why": "never seen",
+   "clip": "third-6"
+  },
+  {
+   "kind": "prop",
+   "who": [
+    "person 1",
+    "SIM0601"
+   ],
+   "t0": 37.4,
+   "t1": 40.2,
+   "range": 34.0,
+   "best": 2.3017828115367274,
+   "hit": false,
+   "why": "seen, but not flagged",
+   "clip": "third-6"
+  }
+ ],
+ "false_alarms": [
+  {
+   "kind": "fod",
+   "t0": 568.0,
+   "t1": 1200.0,
+   "x": 15.80543429652766,
+   "y": 22.955439363623423,
+   "title": "Possible FOD, check this",
+   "note": "about 30 cm wide, nobody was seen leaving it",
+   "clip": "third-1"
+  },
+  {
+   "kind": "speed",
+   "t0": 11.799999952316284,
+   "t1": 12.799999952316284,
+   "x": 14.034680494696204,
+   "y": 12.053030345470365,
+   "title": "Object 4 over the ramp speed limit",
+   "note": "",
+   "clip": "third-2"
+  },
+  {
+   "kind": "prop",
+   "t0": 230.59999990463257,
+   "t1": 231.0,
+   "x": 15.469067215894402,
+   "y": 27.53271021842592,
+   "title": "Person 13 near the live propeller of Aircraft 10",
+   "note": "",
+   "clip": "third-2"
+  },
+  {
+   "kind": "fod",
+   "t0": 360.0,
+   "t1": 1200.0,
+   "x": -15.996876986044404,
+   "y": 21.83489750065592,
+   "title": "Possible FOD, check this",
+   "note": "about 29 cm wide, nobody was seen leaving it",
+   "clip": "third-3"
+  },
+  {
+   "kind": "fod",
+   "t0": 566.0,
+   "t1": 1200.0,
+   "x": 10.036678359861742,
+   "y": 11.275737715364466,
+   "title": "Possible FOD, check this",
+   "note": "about 8 cm wide, nobody was seen leaving it",
+   "clip": "third-3"
+  },
+  {
+   "kind": "fod",
+   "t0": 258.0,
+   "t1": 1200.0,
+   "x": -8.738575903289602,
+   "y": 28.864413103184738,
+   "title": "Possible FOD, check this",
+   "note": "about 24 cm wide, nobody was seen leaving it, later picked up or gone",
+   "clip": "third-4"
+  },
+  {
+   "kind": "fod",
+   "t0": 266.0,
+   "t1": 1200.0,
+   "x": -8.57912920949435,
+   "y": 28.123431507332025,
+   "title": "Possible FOD, check this",
+   "note": "about 14 cm wide, nobody was seen leaving it, later picked up or gone",
+   "clip": "third-4"
+  },
+  {
+   "kind": "person_moving_aircraft",
+   "t0": 762.7999999523163,
+   "t1": 763.4000000953674,
+   "x": -8.649689651207554,
+   "y": 26.85776302805913,
+   "title": "Person 74 close to moving Aircraft 73",
+   "note": "",
+   "clip": "third-4"
+  },
+  {
+   "kind": "prop",
+   "t0": 806.2000000476837,
+   "t1": 807.5999999046326,
+   "x": -0.21840169403428303,
+   "y": 26.768613791903512,
+   "title": "Person 78 near the live propeller of Aircraft 73",
+   "note": "",
+   "clip": "third-4"
+  },
+  {
+   "kind": "fod",
+   "t0": 863.0,
+   "t1": 1200.0,
+   "x": 0.47301791992395753,
+   "y": 25.672489853788193,
+   "title": "Possible FOD, check this",
+   "note": "about 11 cm wide, nobody was seen leaving it",
+   "clip": "third-4"
+  },
+  {
+   "kind": "proximity",
+   "t0": 14.400000095367432,
+   "t1": 14.799999952316284,
+   "x": -13.695290049326934,
+   "y": 46.31594281281821,
+   "title": "Object 5 close to Aircraft 1",
+   "note": "",
+   "clip": "third-5"
+  },
+  {
+   "kind": "proximity",
+   "t0": 171.79999995231628,
+   "t1": 172.79999995231628,
+   "x": 18.27669205186704,
+   "y": 48.32299453408175,
+   "title": "Object 17 close to Aircraft 16",
+   "note": "",
+   "clip": "third-5"
+  },
+  {
+   "kind": "proximity",
+   "t0": 1036.4000000953674,
+   "t1": 1037.4000000953674,
+   "x": 20.998884104904594,
+   "y": 45.52023597378435,
+   "title": "Object 49 close to Aircraft 48",
+   "note": "",
+   "clip": "third-5"
+  },
+  {
+   "kind": "zone",
+   "t0": 22.59999990463257,
+   "t1": 25.59999990463257,
+   "x": -0.37127891065666985,
+   "y": 29.611227498068423,
+   "title": "Vehicle 4 crossing empty stand A2",
+   "note": "",
+   "clip": "third-6"
+  },
+  {
+   "kind": "fod",
+   "t0": 277.0,
+   "t1": 1200.0,
+   "x": 11.56681592563556,
+   "y": 14.909501581726891,
+   "title": "Possible FOD, check this",
+   "note": "about 13 cm wide, nobody was seen leaving it, later picked up or gone",
+   "clip": "third-6"
+  },
+  {
+   "kind": "speed",
+   "t0": 389.7999999523163,
+   "t1": 391.40000009536743,
+   "x": 1.6764521733808273,
+   "y": 12.135689190678782,
+   "title": "Object 14 over the ramp speed limit",
+   "note": "",
+   "clip": "third-6"
+  },
+  {
+   "kind": "zone",
+   "t0": 773.7999999523163,
+   "t1": 775.4000000953674,
+   "x": 19.05853934567977,
+   "y": 34.95525436650683,
+   "title": "Object 28 crossing empty stand A3",
+   "note": "",
+   "clip": "third-6"
+  }
+ ],
+ "repeats": 15,
+ "by_middle": {
+  "found": 59,
+  "false": 17,
+  "true": 79
+ },
+ "distance": {
+  "near": {
+   "point": {
+    "n": 76,
+    "median": 0.08,
+    "p90": 0.17,
+    "worst": 0.24
+   },
+   "object": {
+    "n": 1203,
+    "median": 0.09,
+    "p90": 0.29,
+    "worst": 3.85
+   },
+   "clearance": {
+    "n": 39,
+    "median": 0.62,
+    "p90": 1.01,
+    "worst": 1.6
+   },
+   "clearance_touching_too": {
+    "n": 39,
+    "median": 0.62,
+    "p90": 1.01,
+    "worst": 1.6
+   },
+   "within_one_sigma": {
+    "hits": 20,
+    "n": 39,
+    "share": 0.513,
+    "low": 0.362,
+    "high": 0.661
+   },
+   "within_two_sigma": {
+    "hits": 38,
+    "n": 39,
+    "share": 0.974,
+    "low": 0.868,
+    "high": 0.995
+   }
+  },
+  "mid": {
+   "point": {
+    "n": 183,
+    "median": 0.13,
+    "p90": 0.34,
+    "worst": 0.78
+   },
+   "object": {
+    "n": 15538,
+    "median": 0.3,
+    "p90": 1.05,
+    "worst": 4.0
+   },
+   "clearance": {
+    "n": 1002,
+    "median": 0.16,
+    "p90": 0.86,
+    "worst": 5.06
+   },
+   "clearance_touching_too": {
+    "n": 1739,
+    "median": 0.13,
+    "p90": 0.83,
+    "worst": 5.06
+   },
+   "within_one_sigma": {
+    "hits": 1472,
+    "n": 1739,
+    "share": 0.846,
+    "low": 0.829,
+    "high": 0.863
+   },
+   "within_two_sigma": {
+    "hits": 1673,
+    "n": 1739,
+    "share": 0.962,
+    "low": 0.952,
+    "high": 0.97
+   }
+  },
+  "far": {
+   "point": {
+    "n": 642,
+    "median": 0.43,
+    "p90": 1.3,
+    "worst": 2.76
+   },
+   "object": {
+    "n": 4405,
+    "median": 0.32,
+    "p90": 0.57,
+    "worst": 3.99
+   },
+   "clearance": {
+    "n": 40,
+    "median": 0.3,
+    "p90": 1.84,
+    "worst": 3.7
+   },
+   "clearance_touching_too": {
+    "n": 89,
+    "median": 0.08,
+    "p90": 0.9,
+    "worst": 3.7
+   },
+   "within_one_sigma": {
+    "hits": 80,
+    "n": 89,
+    "share": 0.899,
+    "low": 0.819,
+    "high": 0.946
+   },
+   "within_two_sigma": {
+    "hits": 86,
+    "n": 89,
+    "share": 0.966,
+    "low": 0.906,
+    "high": 0.988
+   }
+  }
+ },
+ "calibration": {
+  "third-1": {
+   "residual_px": 1.16,
+   "residual_m": 0.145,
+   "leave_one_out_m": 0.314,
+   "points": 8
+  },
+  "third-2": {
+   "residual_px": 1.57,
+   "residual_m": 0.111,
+   "leave_one_out_m": 0.413,
+   "points": 6
+  },
+  "third-3": {
+   "residual_px": 1.24,
+   "residual_m": 0.086,
+   "leave_one_out_m": 0.163,
+   "points": 8
+  },
+  "third-4": {
+   "residual_px": 1.44,
+   "residual_m": 0.089,
+   "leave_one_out_m": 0.151,
+   "points": 8
+  },
+  "third-5": {
+   "residual_px": 0.99,
+   "residual_m": 0.088,
+   "leave_one_out_m": 0.167,
+   "points": 8
+  },
+  "third-6": {
+   "residual_px": 1.15,
+   "residual_m": 0.064,
+   "leave_one_out_m": 0.118,
+   "points": 8
+  },
+  "targets-6": {
+   "residual_px": 0.78,
+   "residual_m": 0.113,
+   "leave_one_out_m": 0.381,
+   "points": 7
+  },
+  "targets-7": {
+   "residual_px": 0.95,
+   "residual_m": 0.07,
+   "leave_one_out_m": 0.106,
+   "points": 8
+  }
+ },
+ "milestones": {
+  "stopped": {
+   "n": 21,
+   "median": 1.8,
+   "p90": 3.6,
+   "worst": 616.7,
+   "seen": {
+    "hits": 21,
+    "n": 21,
+    "share": 1.0,
+    "low": 0.845,
+    "high": 1.0
+   }
+  },
+  "engine_off": {
+   "n": 20,
+   "median": 4.05,
+   "p90": 7.28,
+   "worst": 599.5,
+   "seen": {
+    "hits": 20,
+    "n": 20,
+    "share": 1.0,
+    "low": 0.839,
+    "high": 1.0
+   }
+  },
+  "engine_on": {
+   "n": 9,
+   "median": 2.3,
+   "p90": 295.72,
+   "worst": 550.6,
+   "seen": {
+    "hits": 9,
+    "n": 10,
+    "share": 0.9,
+    "low": 0.596,
+    "high": 0.982
+   }
+  },
+  "moved_off": {
+   "n": 8,
+   "median": 2.9,
+   "p90": 188.95,
+   "worst": 621.9,
+   "seen": {
+    "hits": 8,
+    "n": 10,
+    "share": 0.8,
+    "low": 0.49,
+    "high": 0.943
+   }
+  }
+ },
+ "identity": {
+  "tracks": 33,
+  "named_right": 21,
+  "named_wrong": 0,
+  "left_unnamed": 1,
+  "no_adsb_left_unnamed": 11
+ },
+ "privacy": {
+  "under 40 px tall": {
+   "hits": 0,
+   "n": 0,
+   "share": null,
+   "low": 0.0,
+   "high": 1.0
+  },
+  "40 to 80 px": {
+   "hits": 308,
+   "n": 521,
+   "share": 0.591,
+   "low": 0.548,
+   "high": 0.633
+  },
+  "80 px and up": {
+   "hits": 2087,
+   "n": 2467,
+   "share": 0.846,
+   "low": 0.831,
+   "high": 0.86
+  }
+ },
+ "targets": {
+  "items": {
+   "metal cylinder": {
+    "size_cm": 3.8,
+    "all": {
+     "hits": 0,
+     "n": 14,
+     "share": 0.0,
+     "low": 0.0,
+     "high": 0.215
+    },
+    "within_30m": {
+     "hits": 0,
+     "n": 6,
+     "share": 0.0,
+     "low": 0.0,
+     "high": 0.39
+    }
+   },
+   "golf ball": {
+    "size_cm": 4.3,
+    "all": {
+     "hits": 1,
+     "n": 14,
+     "share": 0.071,
+     "low": 0.013,
+     "high": 0.315
+    },
+    "within_30m": {
+     "hits": 1,
+     "n": 3,
+     "share": 0.333,
+     "low": 0.061,
+     "high": 0.792
+    }
+   },
+   "concrete chunk": {
+    "size_cm": 10.0,
+    "all": {
+     "hits": 10,
+     "n": 14,
+     "share": 0.714,
+     "low": 0.454,
+     "high": 0.883
+    },
+    "within_30m": {
+     "hits": 4,
+     "n": 4,
+     "share": 1.0,
+     "low": 0.51,
+     "high": 1.0
+    }
+   },
+   "light fixture part": {
+    "size_cm": 10.0,
+    "all": {
+     "hits": 13,
+     "n": 14,
+     "share": 0.929,
+     "low": 0.685,
+     "high": 0.987
+    },
+    "within_30m": {
+     "hits": 3,
+     "n": 3,
+     "share": 1.0,
+     "low": 0.438,
+     "high": 1.0
+    }
+   },
+   "crescent wrench": {
+    "size_cm": 20.0,
+    "all": {
+     "hits": 1,
+     "n": 12,
+     "share": 0.083,
+     "low": 0.015,
+     "high": 0.354
+    },
+    "within_30m": {
+     "hits": 1,
+     "n": 4,
+     "share": 0.25,
+     "low": 0.046,
+     "high": 0.699
+    }
+   },
+   "deep socket": {
+    "size_cm": 5.0,
+    "all": {
+     "hits": 2,
+     "n": 12,
+     "share": 0.167,
+     "low": 0.047,
+     "high": 0.448
+    },
+    "within_30m": {
+     "hits": 0,
+     "n": 5,
+     "share": 0.0,
+     "low": 0.0,
+     "high": 0.434
+    }
+   },
+   "tyre rubber": {
+    "size_cm": 10.0,
+    "all": {
+     "hits": 12,
+     "n": 12,
+     "share": 1.0,
+     "low": 0.757,
+     "high": 1.0
+    },
+    "within_30m": {
+     "hits": 4,
+     "n": 4,
+     "share": 1.0,
+     "low": 0.51,
+     "high": 1.0
+    }
+   },
+   "metal strip": {
+    "size_cm": 20.0,
+    "all": {
+     "hits": 5,
+     "n": 12,
+     "share": 0.417,
+     "low": 0.193,
+     "high": 0.68
+    },
+    "within_30m": {
+     "hits": 2,
+     "n": 4,
+     "share": 0.5,
+     "low": 0.15,
+     "high": 0.85
+    }
+   },
+   "fuel cap": {
+    "size_cm": 10.0,
+    "all": {
+     "hits": 11,
+     "n": 12,
+     "share": 0.917,
+     "low": 0.646,
+     "high": 0.985
+    },
+    "within_30m": {
+     "hits": 4,
+     "n": 4,
+     "share": 1.0,
+     "low": 0.51,
+     "high": 1.0
+    }
+   },
+   "lug nut": {
+    "size_cm": 4.0,
+    "all": {
+     "hits": 1,
+     "n": 12,
+     "share": 0.083,
+     "low": 0.015,
+     "high": 0.354
+    },
+    "within_30m": {
+     "hits": 1,
+     "n": 7,
+     "share": 0.143,
+     "low": 0.026,
+     "high": 0.513
+    }
+   },
+   "hydraulic line": {
+    "size_cm": 20.0,
+    "all": {
+     "hits": 10,
+     "n": 12,
+     "share": 0.833,
+     "low": 0.552,
+     "high": 0.953
+    },
+    "within_30m": {
+     "hits": 2,
+     "n": 2,
+     "share": 1.0,
+     "low": 0.342,
+     "high": 1.0
+    }
+   },
+   "PVC pipe": {
+    "size_cm": 20.0,
+    "all": {
+     "hits": 6,
+     "n": 12,
+     "share": 0.5,
+     "low": 0.254,
+     "high": 0.746
+    },
+    "within_30m": {
+     "hits": 1,
+     "n": 2,
+     "share": 0.5,
+     "low": 0.095,
+     "high": 0.905
+    }
+   },
+   "shop rag": {
+    "size_cm": 38.0,
+    "all": {
+     "hits": 10,
+     "n": 12,
+     "share": 0.833,
+     "low": 0.552,
+     "high": 0.953
+    },
+    "within_30m": {
+     "hits": 5,
+     "n": 6,
+     "share": 0.833,
+     "low": 0.436,
+     "high": 0.97
+    }
+   },
+   "tow bar": {
+    "size_cm": 110.0,
+    "all": {
+     "hits": 11,
+     "n": 12,
+     "share": 0.917,
+     "low": 0.646,
+     "high": 0.985
+    },
+    "within_30m": {
+     "hits": 0,
+     "n": 1,
+     "share": 0.0,
+     "low": 0.0,
+     "high": 0.793
+    }
+   },
+   "clipboard": {
+    "size_cm": 32.0,
+    "all": {
+     "hits": 10,
+     "n": 12,
+     "share": 0.833,
+     "low": 0.552,
+     "high": 0.953
+    },
+    "within_30m": {
+     "hits": 3,
+     "n": 4,
+     "share": 0.75,
+     "low": 0.301,
+     "high": 0.954
+    }
+   },
+   "foam block": {
+    "size_cm": 30.0,
+    "all": {
+     "hits": 10,
+     "n": 12,
+     "share": 0.833,
+     "low": 0.552,
+     "high": 0.953
+    },
+    "within_30m": {
+     "hits": 2,
+     "n": 4,
+     "share": 0.5,
+     "low": 0.15,
+     "high": 0.85
+    }
+   }
+  },
+  "by_pixels": {
+   "0 to 2 px": {
+    "hits": 1,
+    "n": 28,
+    "share": 0.036,
+    "low": 0.006,
+    "high": 0.177
+   },
+   "2 to 4 px": {
+    "hits": 26,
+    "n": 51,
+    "share": 0.51,
+    "low": 0.377,
+    "high": 0.641
+   },
+   "4 to 6 px": {
+    "hits": 18,
+    "n": 21,
+    "share": 0.857,
+    "low": 0.654,
+    "high": 0.95
+   },
+   "6 to 9 px": {
+    "hits": 17,
+    "n": 35,
+    "share": 0.486,
+    "low": 0.33,
+    "high": 0.644
+   },
+   "9 to 15 px": {
+    "hits": 29,
+    "n": 37,
+    "share": 0.784,
+    "low": 0.628,
+    "high": 0.886
+   },
+   "15 to 200 px": {
+    "hits": 22,
+    "n": 28,
+    "share": 0.786,
+    "low": 0.605,
+    "high": 0.898
+   }
+  },
+  "faa_share": {
+   "hits": 72,
+   "n": 152,
+   "share": 0.474,
+   "low": 0.396,
+   "high": 0.553
+  },
+  "faa_share_within_30m": {
+   "hits": 23,
+   "n": 48,
+   "share": 0.479,
+   "low": 0.345,
+   "high": 0.617
+  },
+  "location_error_m": {
+   "n": 113,
+   "median": 0.25,
+   "p90": 0.58,
+   "worst": 0.84
+  },
+  "map_check": {
+   "said_yes_found": 111,
+   "said_yes_missed": 48,
+   "said_no_found": 2,
+   "said_no_missed": 39
+  },
+  "false": 0
+ }
+}

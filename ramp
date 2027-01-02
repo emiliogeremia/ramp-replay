@@ -1,0 +1,3 @@
+#!/bin/sh
+# Ramp Replay from the command line. Try: ./ramp --help
+cd "$(dirname "$0")" && exec .venv/bin/python -m ramp_replay "$@"

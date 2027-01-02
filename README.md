@@ -1,14 +1,21 @@
 # Ramp Replay
 
-Ramp Replay watches fixed-camera ramp footage and flags the things an operations officer would want to look at. It saves every flag in one timestamped log with a screenshot.
+**A ramp camera that says what it saw, how sure it is, and where it is blind.**
 
-It is a weekend prototype. It is not certified, not safety-approved, and not used by any airport. It flags things for a person to check. It does not replace a human inspection.
+Ramp Replay watches one fixed camera over an aircraft stand. It flags things a person should look at, times the turnaround, and keeps a record you can ask questions about. Everything runs on one computer, with no cloud account.
 
-![A proximity alert in the demo](output/linkedin-still-1.png)
+## Read this before anything else
 
-## The problem
+- **Shadow mode only.** It flags things for a person to check. It is not certified or approved, and no airport uses it. It does not replace a Part 139 inspection, a FOD walk or anybody's decision.
+- **The goal was 90% and it is not there.** On simulated video that was never used for tuning it found 75% of events (59 of 79), and 78% of its flags were right (59 of 76).
+- **It has never run live on a real ramp.** Most numbers below come from a simulated ramp with exact truth. On two real time-lapse clips, 12 of 17 flags were right, by provisional labels that nobody has independently checked.
+- **It is not a FOD detection system.** It found <!--faa-->47%<!--/--> of the FAA's runway FOD test items in simulation, and the FAA asks for 90%. It raises *possible* FOD, and the object can be a shadow.
+- **The propeller rule still misses about one person in six.** It is the flag that matters most. In the main simulated test it found 16 of 20 people near a live propeller. In a separate simulated test for this rule it found 37 of 44, and raised 4 false flags in 40 minutes.
+- **A vehicle that touches an aircraft can disappear.** In the main simulated test it found 19 of 29 vehicles that came too close. It missed the other 10 because the detector mostly drew one box around both.
+- **It misses things.** Night, rain, glare and snow have not been tested at all.
+- **Some faces get through.** Heads and plates are blurred before anything is saved, but only where the detector sees them.
 
-A ramp camera records hours of footage, and almost nobody has time to watch it. The useful parts are a few seconds long: a truck that came in too close, someone on foot in the wrong place, something left on the pavement, ten minutes where nobody was working on the aircraft. Ramp Replay tries to turn that footage into a short list a person can review.
+The full list, with every loss, is in [SCORECARD.md](SCORECARD.md).
 
 ## Run it
 
@@ -16,145 +23,182 @@ A ramp camera records hours of footage, and almost nobody has time to watch it. 
 ./run.sh
 ```
 
-The first run installs the Python packages, which needs an internet connection. You also need `ffmpeg`, and either `uv` or Python 3.12. On a Mac: `brew install ffmpeg uv`.
+You need `ffmpeg` and Python 3.11, 3.12 or 3.13, or `uv`. On a Mac: `brew install ffmpeg uv`. The first run downloads about 1 GB of packages and a detector, renders a simulated eight-minute shift, and opens the dashboard address. On an M2 Mac with a fast connection and empty caches that took 3 minutes 8 seconds, and the whole demo was filled in after 12 minutes 45 seconds.
 
-Object detection is saved in `cache/`, so later runs skip it. On an Apple M2 with 8 GB of memory, detection took about a quarter of a second per frame, and the rest of a full run took about two minutes.
+The page opens while the computer is still watching the sample shift, so flags come in as it goes. Two weeks of simulated past shifts fill in behind it. The Accuracy page in the demo is worked out from those shifts, so it shows how the page works and not how good the system is. The held-out results are below.
 
-Useful options:
+## What it does
+
+| | |
+|---|---|
+| **Flags** | A person near a live propeller, a vehicle too close to an aircraft, a person close to a moving aircraft, speeding, the wrong zone, possible FOD, and equipment left in the taxilane |
+| **Measured distance** | Tape a few points on the pavement and click them. Every distance then has an error bar. Where the error is too big, it shows no number and raises no distance alert |
+| **A queue for people** | Each flag has a picture, a place and a replay. A person says *real*, *false* or *expected*, and can acknowledge, assign or resolve it. Every answer becomes a labelled example |
+| **Its own mistakes** | The false alarm rate is on the front page. To count misses, it picks random quiet half minutes for a person to watch |
+| **Blind spots** | It paints test objects into its own picture, in memory, and maps where it would not notice them |
+| **Turnarounds** | Arrival, engine off, first person, first vehicle and departure, each with its source. Targets, idle time and a shift summary |
+| **Names** | Matches aircraft to ADS-B from your own receiver. Two aircraft on one address, old positions and aircraft without ADS-B are labelled, and never merged |
+| **Ramp memory** | Ask about past shifts, see trends, and try a new limit on every past shift before you use it |
+| **Running it** | Viewer, operator and admin accounts, an audit log that shows edits, retention, and a printable report |
+
+### Ask it something
+
+These are real answers from the simulated history in the demo. Your demo makes the same history.
+
+<!--ask-->
+| Question | Answer |
+|---|---|
+| Show every time a person was near a live propeller while it was raining | 32 times in 28.1 recorded hours. |
+| How many people were in the taxilane last week? | 67 times in 14.1 recorded hours. |
+| Longest turnaround in the last 7 days | Aircraft on Stand A3, 29 min 22 s from stop to moving off, Dec 10 13:03:17. |
+| How many vehicles came close to an aircraft yesterday? | 19 times in 2.0 recorded hours. |
+| Who was driving the truck? | I cannot answer that from the records: people are never identified, only counted as people in view. |
+| Is the ramp safe? | I cannot answer that from the records: the records cannot judge what is safe. |
+<!--/-->
+
+It reads a small set of words: kinds of flags, people, vehicles, aircraft, zones, weather, engines and times. One word it does not know makes it refuse. It cannot say who a person was, whose fault something was, or whether the ramp is safe.
+
+## How good is it?
+
+<!--numbers-->
+On 120 minutes of simulated video that was never used for tuning:
+
+|  | Result | In words |
+|---|---|---|
+| Events found | **75%** | 59 of 79. The true figure is likely 64% to 83% |
+| Flags that were right | **78%** | 59 of 76, likely 67% to 86% |
+| False alarms an hour | **8.5** | 17 in 2.00 h of busy, staged traffic, likely 5.0 to 13.6 |
+| FAA test items found | **47%** | 72 of 152. The FAA asks a runway system for 90%. With a 4K camera, 76% (115 of 152, likely 68% to 82%) |
+| People near a live propeller found | **84%** | 37 of 44, in a separate test made for this rule |
+| Flags right on real clips | **71%** | 12 of 17, provisional labels that nobody has independently checked. These clips were not held out |
+
+**The propeller rule.** In the main test, round by round, it found 6 of 11, then 0 of 3, then 16 of 20 people near a live propeller. 40 extra minutes were made only for this rule, with people who walk up just before and just after the engine stops. There it found 84% (37 of 44, likely 71% to 92%), and 90% (37 of 41, likely 78% to 96%) of its flags were right. The engine stop is noticed after 4.2 s in the middle case.
+
+This is the third round. Round 1, on other video, found 62%, had 54% of its flags right and raised 29 false alarms an hour. Round 2, on other video, found 77%, had 74% of its flags right and raised 7 false alarms an hour. After each round the faults were fixed, and then new video was made and scored once.
+
+**How good are the distances?** Error in the gap between two things, in metres, with a camera calibrated from taped points:
+
+| Distance from the camera | Middle error | 9 in 10 under | True gap inside two error bars |
+|---|---|---|---|
+| near, under 25 m | 0.62 | 1.01 | 97% (38 of 39) |
+| middle, 25 to 40 m | 0.16 | 0.86 | 96% (1673 of 1739) |
+| far, over 40 m | 0.3 | 1.84 | 97% (86 of 89) |
+
+Where the error bar is wider than a rule allows, there is no distance and no distance alert.
+
+**What is the smallest thing it reliably sees?** None. No size reached 90%. It found 1 of 12 20 cm wrenches. Dark things are easy and pavement-coloured things are hard.
+<!--/-->
+
+![The scorecard as a picture](proof/scorecard.png)
+
+## Commands
+
+`./ramp` runs everything else. `./ramp --help` lists it all.
 
 | Command | What it does |
 |---|---|
-| `./run.sh --no-video` | Writes the logs and graphics only |
-| `./run.sh --camera camera-b` | Runs one camera from the config |
-| `.venv/bin/python -m pytest` | Runs the tests |
+| `./ramp doctor` | Checks that everything needed is there |
+| `./ramp ask "How many people were in the taxilane last week?"` | Asks the record |
+| `./ramp report` | Prints the last shift |
+| `./ramp report --html shift.html` | Saves it as a page to print |
+| `./ramp backtest prop.limit=4` | Tries another limit on every past shift |
+| `./ramp blind` | Prints the blind-spot map as numbers |
+| `./ramp check --draw 10` | Draws ten quiet half minutes to watch |
+| `./ramp export flags flags.csv` | Saves every flag |
+| `./ramp export labels labels.zip` | Saves the labelled set |
+| `./ramp pilot --template sheet.csv` | Makes an empty sheet for an observer |
+| `./ramp user list` | Lists the accounts |
+| `./ramp audit` | Shows the audit log and checks it |
+| `./ramp purge` | Says what the retention rule would delete. Add `--yes` to delete it |
+| `./ramp bench` | Times this computer |
+| `./ramp evaluate quick` | Scores it on two short simulated clips |
+| `.venv/bin/python -m pytest` | Runs the tests. Run `./run.sh` once before |
 
-## What comes out
+## Your own camera
 
-Everything lands in `output/`:
+You need written permission from the airport and an escort before you step on the ramp. The source is a video file or a camera address on your own network.
 
-| File | What it is |
-|---|---|
-| `ramp-replay-demo.mp4` | The finished demo, 1080p, about 59 seconds |
-| `incident-log.md` | Every flag with its screenshot, for reading |
-| `incident-log.csv` | The same log as a table |
-| `turnaround-timeline.png` | One timeline per aircraft on a stand |
-| `movement-diagram.png` | Every path on a dark background |
-| `tracks.csv` | Time, track ID, class, x, y and confidence for every tracked box |
-| `linkedin-still-1.png` to `3.png` | Stills for a carousel, all three with a real alert |
+1. Copy the template, and put in the name, the time zone and the camera address.
 
-In `tracks.csv`, x and y are the pixel where the object meets the ground. Rows with confidence 0 are short gaps the tool filled in, and the `source` column says so.
+   ```bash
+   cp config/new-stand.yaml config/my-site.yaml
+   ```
 
-## The five features
+2. Save one picture to check the camera. It is not blurred, so delete it afterwards.
 
-**1. Proximity alerts.** The tool flags a vehicle or person that gets too close to an aircraft, or two vehicles that get too close to each other. Both boxes turn red with a line between them. One event makes one log entry, with a start, an end and the closest approach. A parked service vehicle beside an aircraft is normal, so that alert only fires while one of the two is moving. The tug that is towing the aircraft is ignored too.
+   ```bash
+   ./ramp --site config/my-site.yaml --data data-my-site calibrate stand-1 --still still.png
+   ```
 
-**2. Wrong-zone alerts.** You draw zones on the picture, and each zone has rules in the config file. The rules can flag a person or vehicle in a restricted area, a person on the stand while the aircraft moves, a vehicle crossing an empty stand, a vehicle leaving the service road, and equipment left on the stand after departure.
+3. Tape at least 6 spots on flat pavement, near and far, left and right, never in one line. Note x (to the right) and y (away from the camera) in metres. Tape 4 more and keep them for the test.
+4. Open the dashboard, choose *Calibrate this camera*, and click each spot. The blue grid must lie flat on the pavement.
 
-**3. Turnaround timing.** The tool notes when an aircraft arrives, stops, gets its first vehicle and first person, moves off and clears the stand. It also marks stretches where it saw no movement near the aircraft.
+   ```bash
+   ./ramp --site config/my-site.yaml --data data-my-site serve
+   ```
 
-**4. Possible FOD.** The tool learns what the clear pavement looks like at the start of the video. It then flags an object that appears, sits still, and stays after the person or vehicle that was there has left. The log shows a zoomed before and after. The label is always "Possible FOD, check this".
+5. Test it with the 4 other spots, in a file with the columns `px,py,x,y`. If the middle error is over 1 m, measure again.
 
-**5. Incident log.** All of the above goes into one log, as a table and as a readable page with screenshots.
+   ```bash
+   ./ramp --site config/my-site.yaml --data data-my-site calibrate stand-1 --test spots.csv
+   ```
 
-## What happened on the sample clips
+6. Draw the stand, the taxilane and the equipment box in the site file, and restart the dashboard. Never test near a running engine.
 
-The tool raised **17 flags**. Each one was then checked by eye against the footage. **16 were real**, meaning the objects really were that close, or really were in that zone, in the picture. **One was not.**
+If the camera is bumped, the page says *camera moved* and distances stop until it is calibrated again.
 
-| Type | Flags | Real | Notes |
+## What it needs
+
+<!--bench-->
+Measured on one computer, Apple M2 with 8 GB (Apple GPU), by `./ramp bench`:
+
+| Detector | One look | Looks a second | Cameras at 5 looks a second, detector only |
 |---|---|---|---|
-| Proximity | 11 | 10 | Incident 11 is wrong. A pickup overlaps the rectangle around the aircraft without clearly being near the aircraft |
-| Wrong zone | 4 | 4 | Vehicles crossing an empty stand, and people on foot in the taxilane |
-| Possible FOD | 2 | 2 | Both objects are safety cones that crews put down on purpose |
+| yolo11n, 960 px | 17 ms | 60.2 | 12.04 |
+| yolo11n, 1280 px | 21 ms | 47.9 | 9.57 |
+| yolo11s, 960 px | 27 ms | 37.6 | 7.52 |
+| yolo11s, 1280 px | 44 ms | 22.8 | 4.56 |
+| yolo11m, 960 px | 65 ms | 15.4 | 3.07 |
+| yolo11m, 1280 px (used) | 110 ms | 9.1 | 1.82 |
+| yolo11n, 960 px, no GPU | 49 ms | 20.5 | 4.11 |
+| yolo11n, 1280 px, no GPU | 87 ms | 11.6 | 2.31 |
+| yolo11s, 960 px, no GPU | 97 ms | 10.4 | 2.07 |
+| yolo11s, 1280 px, no GPU | 168 ms | 6.0 | 1.19 |
+| yolo11m, 960 px, no GPU | 214 ms | 4.7 | 0.94 |
+| yolo11m, 1280 px, no GPU | 377 ms | 2.7 | 0.53 |
 
-Three things to keep in mind when reading that table:
+Everything else takes 16 ms a frame. One 1080p camera at 10 frames and 5 looks a second keeps this computer busy for about 71% of the time, so **plan for an Apple M2 or equal for each camera**. Nothing smaller has been tried. Without the GPU one look takes 0.4 s, which is too slow for live video.
+<!--/-->
 
-- Real does not mean dangerous. Most of these look like normal ramp work. The zones were drawn for this demo and are not either airport's markings or rules.
-- There is no debris in either clip. The FOD feature was shown working on **safety cones**, not on debris.
-- Only the flags that fired were checked. Nobody has gone through the footage to count what the tool missed, so there is no accuracy figure here.
+## How it works
 
-Turnaround results, in video time:
-
-| | Camera A | Camera B |
-|---|---|---|
-| Arrives | Already parked when the video starts | 3.7 s, stops at 4.5 s |
-| First person near it | Unknown | 4.8 s |
-| First vehicle near it | Unknown | 5.6 s (this is the vehicle in incident 11, so treat it with care) |
-| Leaves | Moves off at 12.4 s, clear at 13.4 s | Still there when the video ends |
-| Observed stand time | 13.4 s | 6.8 s |
-
-Neither clip shows a whole turnaround from arrival to departure. A full turnaround, equipment left behind after departure, and a vehicle leaving the service road are only covered by tests on made-up tracks.
-
-## Limits
-
-- **Distance is not measured.** One uncalibrated camera cannot measure distance. The tool divides the gap in pixels by how tall a standing person looks at that depth, and calls the unit a person-height. It is a trigger for a person to look, not a safety distance.
-- **Small debris is hard.** The FOD check needs an object with a clear colour difference from the pavement. A grey bolt on grey concrete will be missed, and one of the tests records that on purpose. It has not been tested on real debris, rain, or moving shadows from low sun.
-- **Times are video time.** Both clips are time-lapses and the speed-up is unknown, so the seconds here are not real ramp seconds.
-- **People lose their ID.** People jump a long way between time-lapse frames, so one person gets several numbers. Do not use the numbers to count people. An alert about a person can also be missed.
-- **Boxes are rectangles.** An aircraft is not a rectangle, so a vehicle can look closer than it is. In Camera B the jet bridge hides the nose, and the box leaves it out.
-- **A coupled tug and cart** is sometimes one box and sometimes two.
-- **The settings were tuned on these two clips.** Expect to adjust them for a new camera.
-
-## Model
-
-The detector is Ultralytics YOLO11m with its stock COCO weights and no extra training. The smallest model, YOLO11n, was tried first. It ran faster, but its confidence on the aircraft was about 0.4 to 0.7, against 0.8 to 0.9 for YOLO11m. Frames are read at full 1920-pixel width because people on the ramp are small.
-
-COCO has no class for ground equipment. Tugs, belt loaders and stair trucks are found as "car", "truck" or "bus" and shown as "Vehicle". The model does miss some of them.
-
-Tracking uses ByteTrack from the Ultralytics package, followed by a clean-up step that rejoins broken tracks and smooths the boxes of objects that are standing still.
-
-## Use your own camera
-
-The camera has to be fixed. Zones, distance and timing all depend on it.
-
-1. Put the video in `input/`.
-2. In `config/config.yaml`, copy the `camera-b` block, rename it, and point `video` at your file.
-3. Set `perspective`. Find two people standing at different depths and write down `[picture row of their feet, their height in pixels]` for each.
-4. Set `pace` to `[[0, <length in seconds>, 1.0]]` to play at normal speed.
-5. Set `fod_areas` to the open pavement you want watched.
-6. Draw the zones (below), then run `./run.sh --camera <your-camera>`.
-
-### Redraw the zones
-
-```bash
-.venv/bin/python -m ramp_replay.zone_tool camera-a
+```
+camera ─ detect ─ track in metres ─┬─ rules with error bars ─┐
+   │                               ├─ turnaround steps       ├─ SQLite ─ web service ─ dashboard
+   ├─ changes on the pavement ─────┤                         │              └─ memory, reports
+   └─ camera health, blind spots   └─ ADS-B names, weather ──┘
 ```
 
-The first frame opens in a window, with the keys listed on screen. Click the corners of each zone. When you finish, the tool prints a block to paste into `config/config.yaml`. To check the result, this saves a picture with the zones drawn on it:
-
-```bash
-.venv/bin/python -m ramp_replay.zone_tool camera-a --preview
-```
-
-### Change the thresholds
-
-Every threshold is in `config/config.yaml` with a comment beside it. The ones you are most likely to change:
-
-| Setting | What it controls |
+| Folder in `ramp_replay` | What is in it |
 |---|---|
-| `proximity.rules` → `max_gap` | How close is too close, in person-heights |
-| `proximity.hold_s`, `release_s`, `repeat_s` | Debounce, so one event makes one alert |
-| `zones.hold_s` | How long something must be in a zone before it counts |
-| `fod.still_s` | How long an object must sit still before it is flagged |
-| `turnaround.idle_s` | How long without movement counts as an idle gap |
+| `ingest`, `vision` | Video and live cameras, detector, possible-FOD check, propeller and beacon clues, blurring, blind-spot map |
+| `calibration`, `tracking` | Taped points to metres with error, and following things on the pavement |
+| `rules`, `adsb`, `weather.py` | Flags, turnarounds, facts, names, METAR |
+| `store`, `memory`, `reports` | The database, questions, trends, rule trials, miss checks, shift report, pilot scoring |
+| `api`, `web`, `cli.py` | Web service, dashboard and commands |
+| `sim`, `evaluation` | The simulated ramp, and the marking against truth |
 
-## Cuts and speed in the demo
+The tables are defined in [ramp_replay/store/schema.py](ramp_replay/store/schema.py).
 
-The demo uses both clips from start to finish, with nothing cut out. The speed changes: slower (down to 0.3 times) around events so they can be read, and faster (1.75 times) through quiet stretches. The last moment of Camera B is held almost still so the final flag can be read. The exact values are under `pace` in the config. The stand timer and all logged times stay in video time, so the timer runs slower or faster with the picture.
+## More
 
-## What I would build next
+- [SCORECARD.md](SCORECARD.md), every number and every loss
+- Version 1, which worked in pixels on two time-lapse clips, is under the [v1-demo](https://github.com/emiliogeremia/ramp-replay/releases/tag/v1-demo) tag
 
-1. **Calibrate the camera.** With four or more surveyed points on the pavement, picture positions become metres, and "too close" can mean a real distance.
-2. **Train on ramp footage.** A labelled set of tugs, belt loaders, chocks, cones, crew and real debris, from several airports, in rain and at night.
-3. **Measure it properly.** Label every event in a held-out set of footage, then report what the tool catches and what it misses.
-4. **Handle small debris differently.** A closer or higher-resolution camera on the areas that matter, and a check across many frames.
-5. **Use aircraft outlines, not rectangles.** This would remove the kind of false flag seen in incident 11.
-6. **Run on real-time footage** of whole turnarounds, and compare the times with an actual ground crew log.
+Ramp cameras with software behind them already exist at larger airports. This is an open attempt at a small one, for small fields and flight schools, with its error rates in public.
 
-## Footage, fonts and licences
+## Licences
 
-- **Camera A:** "Passenger plane preparing for takeoff", Mixkit clip 4083, <https://mixkit.co/free-stock-video/passenger-plane-preparing-for-takeoff-4083/>
-- **Camera B:** "Airplane arriving at air terminal", Mixkit clip 4095, <https://mixkit.co/free-stock-video/airplane-arriving-at-air-terminal-4095/>
-- Both are under the [Mixkit Stock Video Free License](https://mixkit.co/license/#videoFree), which allows use in personal and commercial projects, including social posts. The clips may not be resold or offered as stock footage.
-- Airline and company logos are visible because they are in the original footage. None of those companies has any link to this project.
-- **Inter** is used under the SIL Open Font License, included in `assets/fonts/OFL.txt`.
-- **Ultralytics YOLO** is under AGPL-3.0. Check its terms before you publish or sell anything built on this code.
+Ramp Replay is under [AGPL-3.0](LICENSE). The detector it uses, Ultralytics YOLO11, is AGPL-3.0 too, and its weights are downloaded on first use. Anyone who changes this program and lets others use it over a network has to offer them the changed source. The Inter typeface is under the [SIL Open Font License](ramp_replay/web/fonts/OFL.txt). The simulated ramp, its ADS-B and its weather are made by the code here. No airport footage is in this repository.
+
+Built by Emilio Geremia.

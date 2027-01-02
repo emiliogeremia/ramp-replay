@@ -1,0 +1,27 @@
+[project]
+name = "ramp-replay"
+version = "2.0.0"
+description = "Shadow-mode ramp monitoring for small airports: measured distances, possible-FOD checks, turnarounds and a searchable memory"
+requires-python = ">=3.11,<3.14"
+license = "AGPL-3.0-only"
+dynamic = ["dependencies"]
+
+[project.scripts]
+rampreplay = "ramp_replay.cli:main"
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = { find = { include = ["ramp_replay*"] } }
+package-data = { ramp_replay = ["web/**/*"] }
+
+[tool.setuptools.dynamic]
+dependencies = { file = ["requirements.txt"] }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = ["slow: renders or replays video, more than a few seconds"]
+filterwarnings = ["error::RuntimeWarning:ramp_replay"]

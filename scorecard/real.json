@@ -1,0 +1,244 @@
+{
+ "note": "Two public time-lapse clips, 10 frames. Labels: provisional, by eye, starting from the detector's own faintest boxes. Not independently checked. The same clips were used while V1 was built, so this is not held-out accuracy.",
+ "detector": {
+  "aircraft": {
+   "recall": {
+    "hits": 11,
+    "n": 15,
+    "share": 0.733,
+    "low": 0.48,
+    "high": 0.891
+   },
+   "precision": {
+    "hits": 11,
+    "n": 14,
+    "share": 0.786,
+    "low": 0.524,
+    "high": 0.924
+   },
+   "by_size": {
+    "under 40 px tall": {
+     "hits": 0,
+     "n": 1,
+     "share": 0.0,
+     "low": 0.0,
+     "high": 0.793
+    },
+    "40 to 80 px": {
+     "hits": 1,
+     "n": 1,
+     "share": 1.0,
+     "low": 0.207,
+     "high": 1.0
+    },
+    "80 px and up": {
+     "hits": 10,
+     "n": 13,
+     "share": 0.769,
+     "low": 0.497,
+     "high": 0.918
+    }
+   }
+  },
+  "vehicle": {
+   "recall": {
+    "hits": 43,
+    "n": 45,
+    "share": 0.956,
+    "low": 0.852,
+    "high": 0.988
+   },
+   "precision": {
+    "hits": 43,
+    "n": 45,
+    "share": 0.956,
+    "low": 0.852,
+    "high": 0.988
+   },
+   "by_size": {
+    "under 40 px tall": {
+     "hits": 6,
+     "n": 6,
+     "share": 1.0,
+     "low": 0.61,
+     "high": 1.0
+    },
+    "40 to 80 px": {
+     "hits": 5,
+     "n": 6,
+     "share": 0.833,
+     "low": 0.436,
+     "high": 0.97
+    },
+    "80 px and up": {
+     "hits": 32,
+     "n": 33,
+     "share": 0.97,
+     "low": 0.847,
+     "high": 0.995
+    }
+   }
+  },
+  "person": {
+   "recall": {
+    "hits": 37,
+    "n": 44,
+    "share": 0.841,
+    "low": 0.706,
+    "high": 0.921
+   },
+   "precision": {
+    "hits": 37,
+    "n": 37,
+    "share": 1.0,
+    "low": 0.906,
+    "high": 1.0
+   },
+   "by_size": {
+    "under 40 px tall": {
+     "hits": 4,
+     "n": 9,
+     "share": 0.444,
+     "low": 0.189,
+     "high": 0.733
+    },
+    "40 to 80 px": {
+     "hits": 27,
+     "n": 29,
+     "share": 0.931,
+     "low": 0.78,
+     "high": 0.981
+    },
+    "80 px and up": {
+     "hits": 6,
+     "n": 6,
+     "share": 1.0,
+     "low": 0.61,
+     "high": 1.0
+    }
+   }
+  }
+ },
+ "clips": [
+  {
+   "name": "camera-a",
+   "flags": 7,
+   "real": 4,
+   "false": 3,
+   "judged_by": "provisional, by eye. Not independently checked",
+   "list": [
+    {
+     "kind": "proximity",
+     "start": 5.17,
+     "verdict": "real",
+     "why": "tug pulls in beside the nose"
+    },
+    {
+     "kind": "proximity",
+     "start": 11.03,
+     "verdict": "real",
+     "why": "tug drives up to the nose"
+    },
+    {
+     "kind": "proximity",
+     "start": 12.63,
+     "verdict": "false",
+     "why": "the tug is attached and towing"
+    },
+    {
+     "kind": "proximity",
+     "start": 13.17,
+     "verdict": "false",
+     "why": "the tug is attached and towing"
+    },
+    {
+     "kind": "fod",
+     "start": 14.0,
+     "verdict": "false",
+     "why": "a repaired strip in the pavement that the aircraft had hidden"
+    },
+    {
+     "kind": "zone",
+     "start": 14.27,
+     "verdict": "real",
+     "why": "catering truck crosses the stand"
+    },
+    {
+     "kind": "zone",
+     "start": 15.2,
+     "verdict": "real",
+     "why": "a person beside the tug at the edge of the stand"
+    }
+   ]
+  },
+  {
+   "name": "camera-b",
+   "flags": 10,
+   "real": 8,
+   "false": 2,
+   "judged_by": "provisional, by eye. Not independently checked",
+   "list": [
+    {
+     "kind": "zone",
+     "start": 0.13,
+     "verdict": "real",
+     "why": "one of four people walking in the drawn taxilane"
+    },
+    {
+     "kind": "zone",
+     "start": 0.13,
+     "verdict": "real",
+     "why": "one of four people walking in the drawn taxilane"
+    },
+    {
+     "kind": "zone",
+     "start": 0.17,
+     "verdict": "real",
+     "why": "one of four people walking in the drawn taxilane"
+    },
+    {
+     "kind": "zone",
+     "start": 0.23,
+     "verdict": "real",
+     "why": "one of four people walking in the drawn taxilane"
+    },
+    {
+     "kind": "person_moving_aircraft",
+     "start": 3.93,
+     "verdict": "real",
+     "why": "ground crew near the wing while the aircraft rolls in"
+    },
+    {
+     "kind": "proximity",
+     "start": 6.07,
+     "verdict": "real",
+     "why": "stair truck drives under the wing"
+    },
+    {
+     "kind": "proximity",
+     "start": 6.53,
+     "verdict": "real",
+     "why": "pickup drives up to the aircraft"
+    },
+    {
+     "kind": "proximity",
+     "start": 6.97,
+     "verdict": "real",
+     "why": "stair truck moving at the fuselage"
+    },
+    {
+     "kind": "fod",
+     "start": 7.7,
+     "verdict": "false",
+     "why": "the edge of a moving shadow"
+    },
+    {
+     "kind": "zone",
+     "start": 10.17,
+     "verdict": "false",
+     "why": "nobody is there. A stale or invented box"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "clip": "camera-a",
+ "judged_by": "provisional, by eye. Not independently checked",
+ "flags": [
+  {
+   "kind": "proximity",
+   "start": 5.17,
+   "verdict": "real",
+   "why": "tug pulls in beside the nose"
+  },
+  {
+   "kind": "proximity",
+   "start": 11.03,
+   "verdict": "real",
+   "why": "tug drives up to the nose"
+  },
+  {
+   "kind": "proximity",
+   "start": 12.63,
+   "verdict": "false",
+   "why": "the tug is attached and towing"
+  },
+  {
+   "kind": "proximity",
+   "start": 13.17,
+   "verdict": "false",
+   "why": "the tug is attached and towing"
+  },
+  {
+   "kind": "fod",
+   "start": 14.0,
+   "verdict": "false",
+   "why": "a repaired strip in the pavement that the aircraft had hidden"
+  },
+  {
+   "kind": "zone",
+   "start": 14.27,
+   "verdict": "real",
+   "why": "catering truck crosses the stand"
+  },
+  {
+   "kind": "zone",
+   "start": 15.2,
+   "verdict": "real",
+   "why": "a person beside the tug at the edge of the stand"
+  }
+ ]
+}
